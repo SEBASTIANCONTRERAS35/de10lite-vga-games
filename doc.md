@@ -237,11 +237,28 @@ sound_trigger : std_logic;
 - Lista de módulos VHDL a implementar
 - Asignación de responsabilidades
 
-#### Tareas por integrante:
-- **Integrante A:** VGA Sync + Pixel Renderer
-- **Integrante B:** Juego 1 + Colisiones
-- **Integrante C:** Juego 2 + Sound PWM
-- **Todos:** Debounce, 7-seg (módulos compartidos)
+#### División de trabajo (3 personas):
+
+**Persona 1: VGA & Graphics System** (~35-40 pts)
+- Módulos: `clk_divider.vhd`, `vga_sync_generator.vhd`, `pixel_renderer.vhd`, `hud_display.vhd`, `seven_seg_decoder.vhd`
+- Entregables: VGA funcionando (semana 2), sistema de renderizado completo, HUD con score/vidas/nivel
+- Puntos: VGA display engine (20 pts) + arquitectura (~10 pts) + demo (~10 pts)
+
+**Persona 2: Game A + Audio + Input** (~35-40 pts)
+- Módulos: `debounce.vhd`, `input_controller.vhd`, `game_snake.vhd` o `game_breakout.vhd`, `collision_detector.vhd`, `pwm_sound_generator.vhd`
+- Entregables: Sistema de entrada confiable, Juego A jugable (semana 3), sistema de colisiones genérico, 6 sonidos
+- Puntos: Base functionality (10 pts) + arquitectura (~10 pts) + audio (~5 pts) + demo (~10 pts)
+
+**Persona 3: Game B + Menu + Integration** (~35-40 pts)
+- Módulos: `game_selector_fsm.vhd`, `game_pong.vhd` o `game_tetris.vhd`, `top_level.vhd`, `DE10_Lite.qsf`
+- Entregables: Juego B jugable (semana 4), menú con animación (feature avanzado), integración completa
+- Puntos: Base functionality (10 pts) + advanced feature (10 pts) + arquitectura (~10 pts) + demo (~10 pts)
+
+**Interfaces críticas:**
+- P1 → P2/P3: Señales VGA (`h_pos`, `v_pos`, `video_on`, `frame_tick`)
+- P2 → P3: Entradas debounced (`btn_up`, `btn_down`, `btn_left`, `btn_right`, `btn_a`) y `collision_detected`
+- P2/P3 → P1: Objetos del juego (`game_objects`, `current_score`, `lives`)
+- P3 → P1/P2: Señal de juego activo (`current_game`)
 
 ---
 
