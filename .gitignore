@@ -1,0 +1,39 @@
+# Claude Code generated files
+CLAUDE.md
+
+# Quartus files
+*.qws
+*.bak
+*.rpt
+*.summary
+*.smsg
+*.done
+*.chg
+*.htm
+*.eqn
+*.pin
+*.sof
+*.pof
+*.jdi
+*.qdf
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.qpf.bak
+*.qsf.bak
+
+# ModelSim files
+work/
+*.wlf
+*.vstf
+transcript
+modelsim.ini
+
+# Temporary files
+*.log
+*~
+*.swp
+*.swo
+.DS_Store
