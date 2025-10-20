@@ -239,26 +239,82 @@ sound_trigger : std_logic;
 
 #### División de trabajo (3 personas):
 
-**Persona 1: VGA & Graphics System** (~35-40 pts)
-- Módulos: `clk_divider.vhd`, `vga_sync_generator.vhd`, `pixel_renderer.vhd`, `hud_display.vhd`, `seven_seg_decoder.vhd`
-- Entregables: VGA funcionando (semana 2), sistema de renderizado completo, HUD con score/vidas/nivel
-- Puntos: VGA display engine (20 pts) + arquitectura (~10 pts) + demo (~10 pts)
+### **Persona 1: VGA & Graphics Lead** (~35-40 pts)
+**Módulos principales:** `clk_divider.vhd`, `vga_sync_generator.vhd`, `pixel_renderer.vhd`, `hud_display.vhd`, `seven_seg_decoder.vhd`
 
-**Persona 2: Game A + Audio + Input** (~35-40 pts)
-- Módulos: `debounce.vhd`, `input_controller.vhd`, `game_snake.vhd` o `game_breakout.vhd`, `collision_detector.vhd`, `pwm_sound_generator.vhd`
-- Entregables: Sistema de entrada confiable, Juego A jugable (semana 3), sistema de colisiones genérico, 6 sonidos
-- Puntos: Base functionality (10 pts) + arquitectura (~10 pts) + audio (~5 pts) + demo (~10 pts)
+**Timeline semanal:**
+- **Semana 1:** Diseño de arquitectura VGA, especificación de interfaces, testbenches iniciales
+- **Semana 2:** CLK_DIVIDER + VGA_SYNC_GENERATOR + test pattern básico en hardware
+- **Semana 3:** PIXEL_RENDERER completo + HUD_DISPLAY con fuentes de caracteres
+- **Semana 4:** SEVEN_SEG_DECODER + optimización de rendimiento gráfico
+- **Semana 5:** Refinamiento visual, efectos de transición, ayuda en debugging de integración
+- **Semana 6:** Testing visual completo, documentación de subsistema gráfico
 
-**Persona 3: Game B + Menu + Integration** (~35-40 pts)
-- Módulos: `game_selector_fsm.vhd`, `game_pong.vhd` o `game_tetris.vhd`, `top_level.vhd`, `DE10_Lite.qsf`
-- Entregables: Juego B jugable (semana 4), menú con animación (feature avanzado), integración completa
-- Puntos: Base functionality (10 pts) + advanced feature (10 pts) + arquitectura (~10 pts) + demo (~10 pts)
+**Puntos:** VGA display engine (20 pts) + arquitectura (~10 pts) + demo (~10 pts)
 
-**Interfaces críticas:**
-- P1 → P2/P3: Señales VGA (`h_pos`, `v_pos`, `video_on`, `frame_tick`)
-- P2 → P3: Entradas debounced (`btn_up`, `btn_down`, `btn_left`, `btn_right`, `btn_a`) y `collision_detected`
-- P2/P3 → P1: Objetos del juego (`game_objects`, `current_score`, `lives`)
-- P3 → P1/P2: Señal de juego activo (`current_game`)
+---
+
+### **Persona 2: Game Logic & Input Lead** (~35-40 pts)
+**Módulos principales:** `debounce.vhd`, `input_controller.vhd`, `game_snake.vhd` o `game_breakout.vhd`, `collision_detector.vhd`, `pwm_sound_generator.vhd`
+
+**Timeline semanal:**
+- **Semana 1:** Diseño de FSM del Juego A, especificación de colisiones, mock-ups
+- **Semana 2:** DEBOUNCE_MODULE + INPUT_CONTROLLER + testbenches de entrada
+- **Semana 3:** Juego A completo (FSM + lógica + colisiones) - milestone crítico
+- **Semana 4:** PWM_SOUND_GENERATOR con 6 eventos sonoros distintos
+- **Semana 5:** Refinamiento de jugabilidad, balanceo de dificultad, pulido de audio
+- **Semana 6:** Testing exhaustivo de Juego A, documentación de controles y mecánicas
+
+**Puntos:** Base functionality (10 pts) + arquitectura (~10 pts) + audio (~5 pts) + demo (~10 pts)
+
+---
+
+### **Persona 3: Game Integration & Systems Lead** (~35-40 pts)
+**Módulos principales:** `game_selector_fsm.vhd`, `game_pong.vhd` o `game_tetris.vhd`, `top_level.vhd`, `DE10_Lite.qsf`
+
+**Timeline semanal:**
+- **Semana 1:** Diseño de FSM del Juego B, diseño del menú, especificación de feature avanzado
+- **Semana 2:** Esqueleto de `top_level.vhd`, configuración inicial de Quartus, asignación de pines
+- **Semana 3:** GAME_SELECTOR_FSM + menú básico funcional, ayuda en debugging de Juego A
+- **Semana 4:** Juego B completo (FSM + lógica + colisiones) - milestone crítico
+- **Semana 5:** Feature avanzado (menú animado O modo 2P/AI), integración final de todos los módulos
+- **Semana 6:** Testing de integración, análisis de timing en TimeQuest, debugging final
+
+**Puntos:** Base functionality (10 pts) + advanced feature (10 pts) + arquitectura (~10 pts) + demo (~10 pts)
+
+---
+
+### **Trabajo Colaborativo (todas las semanas):**
+
+**Semana 1 (Todos):** Definición de interfaces, especificación de señales, creación de tipos VHDL compartidos
+
+**Semana 2 (Todos):** Integración temprana en `top_level.vhd` (P3 coordina), testing de módulos base
+
+**Semana 3 (P1+P2):** Integración de Juego A con sistema gráfico, debugging visual
+**Semana 3 (P3):** Preparación de infraestructura para Juego B
+
+**Semana 4 (P2+P3):** Integración de audio con ambos juegos, testing de cambio de juegos
+**Semana 4 (P1):** Optimización de rendimiento gráfico
+
+**Semana 5 (Todos):** Integración completa, testing exhaustivo, verificación de timing
+
+**Semana 6 (Todos):** Preparación de demo (video), redacción de reporte técnico (distribuir secciones), manual de usuario
+
+---
+
+### **Interfaces Críticas:**
+- **P1 → P2/P3:** Señales VGA (`h_pos`, `v_pos`, `video_on`, `frame_tick`)
+- **P2 → P3:** Entradas debounced (`btn_up`, `btn_down`, `btn_left`, `btn_right`, `btn_a`)
+- **P2 → P1/P3:** Módulo `collision_detector` (compartido entre juegos)
+- **P2/P3 → P1:** Objetos del juego (`game_objects`, `current_score`, `lives`)
+- **P3 → P1/P2:** Señal de juego activo (`current_game: std_logic_vector(1 downto 0)`)
+
+---
+
+### **Reuniones de Sincronización:**
+- **Lunes:** Planning semanal, revisión de interfaces, asignación de tareas de integración
+- **Jueves:** Revisión de avances, resolución de conflictos de interfaces, debugging colaborativo
+- **Domingos:** Testing conjunto en hardware, verificación de milestones
 
 ---
 
